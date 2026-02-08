@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="mainPage" class="container">
+        <h2>Smart Attendance System</h2>
+        
+        <div class="form-group">
+            <label for="currentDate">Date</label>
+            <input type="text" id="currentDate" readonly class="dateBox">
+        </div>
+        
+        <div class="form-group">
+            <label for="rollNumber">Roll Number</label>
+            <input type="number" id="rollNumber" placeholder="Enter roll number (numbers only)" min="1" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="Enter student name (alphabets only)" pattern="[A-Za-z\s\-]+" title="Only letters, spaces, and hyphens allowed" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status">
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+        </div>
+        
+        <h3>📷 Capture Photo</h3>
+        <video id="video" autoplay></video>
+        <button type="button" onclick="capturePhoto()" class="btn-secondary">Capture Photo</button>
+        <canvas id="photoCanvas" width="400" height="250"></canvas>
+        
+        <h3>✍️ Signature</h3>
+        <canvas id="signature" width="400" height="150"></canvas>
+        <button type="button" onclick="clearSignature()" class="btn-secondary">Clear Signature</button>
+        
+        <button onclick="addAttendance()" class="btn-primary">Submit Attendance</button>
+        
+        <button onclick="viewAttendance()" class="btn-secondary" style="margin-top: 20px;">View Attendance</button>
+    </div>
+    
+    <div id="attendancePage" class="container" style="display: none;">
+        <h2>Attendance Records</h2>
+        <button onclick="backToMain()" class="btn-secondary" style="margin-bottom: 20px;">Back</button>
+        <div class="form-group">
+            <label for="filterDate">Filter by Date</label>
+            <input type="date" id="filterDate" onchange="loadAttendance()">
+        </div>
+        <div id="attendanceContainer"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
